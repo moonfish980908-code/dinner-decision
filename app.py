@@ -233,6 +233,8 @@ else:
         if meal_type != "不拘":
             mkw = m_kw[meal_type]
             filtered_df = filtered_df[filtered_df["name"].str.contains(mkw, case=False, na=False) | filtered_df["category"].str.contains(mkw, case=False, na=False)]
+black_list = ["御見日式小火鍋"]
+filtered_df = filtered_df[~filtered_df["name"].isin(black_list)]
 
         if filtered_df.empty:
             no_exact_match = True
